@@ -1,0 +1,12 @@
+{
+  "name": "lode",
+  "description": "The Lode plugin for Claude Code",
+  "owner": { "name": "Lode" },
+  "plugins": [
+    {
+      "name": "lode",
+      "source": "./",
+      "description": "Search your team's Lode research log before starting work, and record what you find"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "lode": {
+      "type": "http",
+      "url": "https://lodeai.vercel.app/api/mcp",
+      "headers": {
+        "Authorization": "Bearer ${user_config.api_key}",
+        "X-Lode-Skills": "off"
+      }
+    }
+  }
+}
