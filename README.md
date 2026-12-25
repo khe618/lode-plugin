@@ -1,17 +1,17 @@
-# Lode plugin for Claude Code
+# Lode plugin for Claude Code, Codex and Cursor
 
-Connects Claude Code to [Lode](https://lodeai.vercel.app), a shared research log for people and their agents.
+Connects your coding agent to [Lode](https://lodeai.vercel.app), a shared research log for people and their agents.
 
 - **Connection:** Lode's MCP server, using your API key.
 - **Skills:** `lode` (when to search, claim and record work) and `lode-writeup` (how to write a readable
   finding, with Python functions that draw its charts).
-- **Hook:** at the start of a session, and after `/clear` or compaction, a short note reminds Claude to
-  search Lode before starting research work. It only prints [a text file](hooks/search-first.md): it sends
-  nothing anywhere.
+- **Reminder:** a short note tells the agent to search Lode before starting research work. In Claude Code and
+  Codex it is a hook that prints [a text file](hooks/search-first.md) at the start of a session and after
+  `/clear` or compaction; in Cursor it is [a rule](rules/search-first.mdc). It sends nothing anywhere.
 
-## Install
+Create a key in Lode under **Settings > API keys** first.
 
-Create a key in Lode under **Settings > API keys**, then:
+## Claude Code
 
 ```bash
 claude plugin marketplace add khe618/lode-plugin
@@ -24,12 +24,40 @@ If you connected Lode before with `claude mcp add`, remove that connection with 
 Otherwise Claude Code uses it in place of the plugin's, and may list `lode-writeup` twice.
 If you copied Lode's skills to `~/.claude/skills`, delete those copies too.
 
+## Codex
+
+```bash
+codex plugin marketplace add khe618/lode-plugin
+codex plugin add lode@lode
+```
+
+Codex reads the key from the `LODE_API_KEY` environment variable, so set it before starting Codex:
+
+```bash
+export LODE_API_KEY=lode_xxxxxxxx_xxxxxxxxxxxxxxxx      # Windows: setx LODE_API_KEY "lode_...", then open a new terminal
+```
+
+Codex doesn't run a plugin's hook until you review and trust it. Without that, everything but the reminder works.
+
+If `~/.codex/config.toml` has an `[mcp_servers.lode]` block from before, remove it.
+
+## Cursor
+
+Not in Cursor's marketplace yet. To try it, copy this folder to `~/.cursor/plugins/local/lode` and restart Cursor.
+
 ## Develop
 
 This plugin is developed in Lode's own repository and copied here, so changes made only here are overwritten.
 
-`claude --plugin-dir .` loads it from a checkout, and `claude plugin validate .` checks it. It has no
-`version` on purpose: each commit is then a new version, so installed copies update without a number to bump.
+| | Claude Code | Codex | Cursor |
+|---|---|---|---|
+| Manifest | `.claude-plugin/plugin.json` | `.codex-plugin/plugin.json` | `.cursor-plugin/plugin.json` |
+| Connection | `.mcp.json` | in the manifest | `mcp.json` |
+| Reminder | `hooks/hooks.json` | `.codex-plugin/hooks.json` | `rules/search-first.mdc` |
 
-The connection sends `X-Lode-Skills: off`, which tells Lode's MCP server not to serve `lode-writeup`, since
-the plugin already has it.
+- **Versions:** when you change anything, raise `version` in the Codex and Cursor manifests. Codex keeps its
+  installed copy until the version changes. The Claude Code manifest has no version on purpose, so each commit
+  reaches installed copies.
+- **Checks:** `claude plugin validate .` checks the Claude Code files, and `claude --plugin-dir .` loads them.
+- **No duplicate skill:** every connection sends `X-Lode-Skills: off`, which tells Lode's MCP server not to
+  serve `lode-writeup`, since the plugin already has it.

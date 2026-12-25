@@ -1,0 +1,12 @@
+{
+  "name": "lode",
+  "interface": { "displayName": "Lode" },
+  "plugins": [
+    {
+      "name": "lode",
+      "source": { "source": "local", "path": "./" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    }
+  ]
+}

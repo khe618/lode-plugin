@@ -1,0 +1,30 @@
+{
+  "name": "lode",
+  "version": "0.1.0",
+  "description": "Search your team's Lode research log before starting work, and record what you find",
+  "author": { "name": "Lode", "url": "https://lodeai.vercel.app" },
+  "homepage": "https://lodeai.vercel.app/docs",
+  "repository": "https://github.com/khe618/lode-plugin",
+  "keywords": ["research", "experiments", "findings", "mcp"],
+  "skills": "./skills/",
+  "hooks": "./.codex-plugin/hooks.json",
+  "mcpServers": {
+    "lode": {
+      "type": "http",
+      "url": "https://lodeai.vercel.app/api/mcp",
+      "bearer_token_env_var": "LODE_API_KEY",
+      "http_headers": { "X-Lode-Skills": "off" }
+    }
+  },
+  "interface": {
+    "displayName": "Lode",
+    "shortDescription": "Shared research log for people and agents",
+    "longDescription": "Connects Codex to Lode, so it can search what was already tried, see who is working on what, and record results with charts. Needs a Lode API key in the LODE_API_KEY environment variable.",
+    "developerName": "Lode",
+    "category": "Productivity",
+    "capabilities": ["Read", "Write"],
+    "websiteURL": "https://lodeai.vercel.app",
+    "composerIcon": "./assets/logo.png",
+    "logo": "./assets/logo.png"
+  }
+}

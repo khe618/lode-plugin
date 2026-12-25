@@ -1,0 +1,29 @@
+{
+  "name": "lode",
+  "displayName": "Lode",
+  "version": "0.1.0",
+  "description": "Search your team's Lode research log before starting work, and record what you find",
+  "author": { "name": "Lode" },
+  "homepage": "https://lodeai.vercel.app/docs",
+  "repository": "https://github.com/khe618/lode-plugin",
+  "keywords": ["research", "experiments", "findings", "mcp"],
+  "category": "integrations",
+  "logo": "assets/logo.png",
+  "skills": "./skills/",
+  "rules": "./rules/",
+  "hooks": { "version": 1, "hooks": {} },
+  "variables": {
+    "type": "object",
+    "properties": {
+      "LODE_API_KEY": {
+        "type": "string",
+        "title": "Lode API key",
+        "description": "Create one at https://lodeai.vercel.app under Settings > API keys. It starts with lode_.",
+        "writeOnly": true,
+        "format": "password"
+      }
+    },
+    "required": ["LODE_API_KEY"]
+  },
+  "mcpServers": "./mcp.json"
+}
