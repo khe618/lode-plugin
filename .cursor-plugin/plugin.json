@@ -1,11 +1,12 @@
 {
   "name": "lode",
   "displayName": "Lode",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Search your team's Lode research log before starting work, and record what you find",
   "author": { "name": "Lode" },
   "homepage": "https://lodeai.vercel.app/docs",
   "repository": "https://github.com/khe618/lode-plugin",
+  "license": "MIT",
   "keywords": ["research", "experiments", "findings", "mcp"],
   "category": "integrations",
   "logo": "assets/logo.png",

@@ -1,10 +1,11 @@
 {
   "name": "lode",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Search your team's Lode research log before starting work, and record what you find",
   "author": { "name": "Lode", "url": "https://lodeai.vercel.app" },
   "homepage": "https://lodeai.vercel.app/docs",
   "repository": "https://github.com/khe618/lode-plugin",
+  "license": "MIT",
   "keywords": ["research", "experiments", "findings", "mcp"],
   "skills": "./skills/",
   "hooks": "./.codex-plugin/hooks.json",
