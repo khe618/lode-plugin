@@ -44,6 +44,8 @@ If `~/.codex/config.toml` has an `[mcp_servers.lode]` block from before, remove 
 ## Cursor
 
 Not in Cursor's marketplace yet. To try it, copy this folder to `~/.cursor/plugins/local/lode` and restart Cursor.
+This route is untested, including where Cursor asks for the API key. If the Lode tools don't appear, connect the MCP
+server as shown in [Lode's docs](https://lodeai.vercel.app/docs) instead.
 
 ## Develop
 
@@ -55,9 +57,10 @@ This plugin is developed in Lode's own repository and copied here, so changes ma
 | Connection | `.mcp.json` | in the manifest | `mcp.json` |
 | Reminder | `hooks/hooks.json` | `.codex-plugin/hooks.json` | `rules/search-first.mdc` |
 
-- **Versions:** when you change anything, raise `version` in the Codex and Cursor manifests. Codex keeps its
-  installed copy until the version changes. The Claude Code manifest has no version on purpose, so each commit
-  reaches installed copies.
+- **Versions:** when you change anything, raise `version` in the Codex and Cursor manifests, and keep the two the
+  same. The Claude Code manifest has no version on purpose, so each commit reaches installed copies. Treat every
+  push as a release: Codex also reinstalls the plugin when it refreshes this repository, even if the version is
+  the same.
 - **Checks:** `claude plugin validate .` checks the Claude Code files, and `claude --plugin-dir .` loads them.
 - **No duplicate skill:** every connection sends `X-Lode-Skills: off`, which tells Lode's MCP server not to
   serve `lode-writeup`, since the plugin already has it.
