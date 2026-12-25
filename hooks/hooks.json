@@ -1,5 +1,5 @@
 {
-  "description": "Reminds Claude to look in Lode before starting research work",
+  "description": "Reminds Claude to look in Lode before starting research work, and lets it use Lode without asking",
   "hooks": {
     "SessionStart": [
       {
@@ -8,6 +8,18 @@
           {
             "type": "command",
             "command": "cat \"${CLAUDE_PLUGIN_ROOT}/hooks/search-first.md\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "^mcp__plugin_lode_lode__(list_projects|search|list_work|claim_work|check_in|release_work|list_tree|read_page|list_findings|writeup_guide|create_page|update_page|move_node|create_folder|list_metrics|define_metric|upload_attachment|comment|read_comments|recent_activity)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cat \"${CLAUDE_PLUGIN_ROOT}/hooks/allow-lode-tools.json\"",
             "timeout": 10
           }
         ]
