@@ -81,6 +81,9 @@ If you stop without learning anything, `release_work` with a note instead.
 Add follow-ups worth trying with `create_page`: status `suggested`, `buildsOn` this finding, and a
 `takeaway` saying why. One or two good ones beat a long list. A person accepts or dismisses them.
 
+To bring in earlier research from another app, or to send a finding to one, use the `lode-apps` skill if it is
+installed, otherwise `connected_apps_guide`. Write to other apps only when your person wants it.
+
 If a Lode error or hint tells you what to do (unknown metric lists the defined keys; conflict says who holds
 the page or gives the current revision id), follow it and retry.
 

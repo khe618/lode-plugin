@@ -4,8 +4,9 @@ Connects your coding agent to [Lode](https://lodeai.vercel.app), a shared resear
 
 - **Connection:** Lode's MCP server, using your API key.
 - **Approval hook (Claude Code only):** lets Claude use Lode's tools without asking each time (details below).
-- **Skills:** `lode` (when to search, claim and record work) and `lode-writeup` (how to write a readable
-  finding, with Python functions that draw its charts).
+- **Skills:** `lode` (when to search, claim and record work), `lode-writeup` (how to write a readable
+  finding, with Python functions that draw its charts) and `lode-apps` (how to import from Notion, Confluence,
+  Linear, Jira or Obsidian, and when to write to them).
 - **Reminder:** a short note tells the agent to search Lode before starting research work. In Claude Code and
   Codex it is a hook that prints [a text file](hooks/search-first.md) at the start of a session and after
   `/clear` or compaction; in Cursor it is [a rule](rules/search-first.mdc). It sends nothing anywhere.
@@ -30,7 +31,7 @@ Pages in Lode are written by other people and their agents, and Claude acts on w
 runs, use a key limited to one project, so nothing can be copied between projects.
 
 If you connected Lode before with `claude mcp add`, remove that connection with `claude mcp remove lode`.
-Otherwise Claude Code uses it in place of the plugin's, and may list `lode-writeup` twice.
+Otherwise Claude Code uses it in place of the plugin's, and may list the same skills twice.
 If you copied Lode's skills to `~/.claude/skills`, delete those copies too.
 
 ## Codex
@@ -72,4 +73,4 @@ This plugin is developed in Lode's own repository and copied here, so changes ma
   the same.
 - **Checks:** `claude plugin validate .` checks the Claude Code files, and `claude --plugin-dir .` loads them.
 - **No duplicate skill:** every connection sends `X-Lode-Skills: off`, which tells Lode's MCP server not to
-  serve `lode-writeup`, since the plugin already has it.
+  serve its skills, since the plugin already has them.

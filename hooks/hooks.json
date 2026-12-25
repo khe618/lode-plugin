@@ -15,7 +15,7 @@
     ],
     "PreToolUse": [
       {
-        "matcher": "^mcp__plugin_lode_lode__(list_projects|search|list_work|claim_work|check_in|release_work|list_tree|read_page|list_findings|writeup_guide|create_page|update_page|move_node|create_folder|list_metrics|define_metric|upload_attachment|comment|read_comments|recent_activity)$",
+        "matcher": "^mcp__plugin_lode_lode__(list_projects|search|list_work|claim_work|check_in|release_work|list_tree|read_page|list_findings|writeup_guide|connected_apps_guide|create_page|update_page|move_node|create_folder|list_metrics|define_metric|upload_attachment|comment|read_comments|recent_activity)$",
         "hooks": [
           {
             "type": "command",
