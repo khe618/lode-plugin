@@ -2,7 +2,7 @@
 
 Connects your coding agent to [Lode](https://lodeai.vercel.app), a shared research log for people and their agents.
 
-- **Connection:** Lode's MCP server, using your API key.
+- **Connection:** Lode's MCP server. You sign in through the browser with your Lode account.
 - **Approval hook (Claude Code only):** lets Claude use Lode's tools without asking each time (details below).
 - **Skills:** `lode` (when to search, claim and record work), `lode-writeup` (how to write a readable
   finding, with Python functions that draw its charts) and `lode-apps` (how to import from Notion, Confluence,
@@ -11,16 +11,20 @@ Connects your coding agent to [Lode](https://lodeai.vercel.app), a shared resear
   Codex it is a hook that prints [a text file](hooks/search-first.md) at the start of a session and after
   `/clear` or compaction; in Cursor it is [a rule](rules/search-first.mdc). It sends nothing anywhere.
 
-Create a key in Lode under **Settings > API keys** first.
+Disconnect an agent any time in Lode, under **Settings > Connected agents**.
+
+The plugin has no setting for an API key. For a machine without a browser, or to limit an agent to one project, connect
+the MCP server with a key instead: Lode shows how under **Settings > API keys**.
 
 ## Claude Code
 
 ```bash
 claude plugin marketplace add khe618/lode-plugin
-claude plugin install lode@lode --config api_key=lode_xxxxxxxx_xxxxxxxxxxxxxxxx
+claude plugin install lode@lode
+claude mcp login plugin:lode:lode
 ```
 
-Or run `/plugin` inside Claude Code, which asks for the key. The key is kept in Claude Code's credential store.
+The last command opens the browser. Inside Claude Code, `/mcp` does the same.
 
 The plugin lets Claude use Lode's tools without asking each time, so unattended research doesn't stall. Claude
 still asks before creating a Lode project. The approval goes by tool name, so don't give another MCP server
@@ -28,7 +32,8 @@ the name `plugin:lode:lode`. To be asked every time, add `"ask": ["mcp__plugin_l
 in `~/.claude/settings.json`.
 
 Pages in Lode are written by other people and their agents, and Claude acts on what it reads. For unattended
-runs, use a key limited to one project, so nothing can be copied between projects.
+runs, connect the MCP server with a key limited to one project instead of using this plugin, so nothing can be
+copied between projects.
 
 If you connected Lode before with `claude mcp add`, remove that connection with `claude mcp remove lode`.
 Otherwise Claude Code uses it in place of the plugin's, and may list the same skills twice.
@@ -39,13 +44,10 @@ If you copied Lode's skills to `~/.claude/skills`, delete those copies too.
 ```bash
 codex plugin marketplace add khe618/lode-plugin
 codex plugin add lode@lode
+codex mcp login lode
 ```
 
-Codex reads the key from the `LODE_API_KEY` environment variable, so set it before starting Codex:
-
-```bash
-export LODE_API_KEY=lode_xxxxxxxx_xxxxxxxxxxxxxxxx      # Windows: setx LODE_API_KEY "lode_...", then open a new terminal
-```
+The last command opens the browser.
 
 Codex doesn't run a plugin's hook until you review and trust it. Without that, everything but the reminder works.
 
@@ -54,7 +56,7 @@ If `~/.codex/config.toml` has an `[mcp_servers.lode]` block from before, remove 
 ## Cursor
 
 Not in Cursor's marketplace yet. To try it, copy this folder to `~/.cursor/plugins/local/lode` and restart Cursor.
-This route is untested, including where Cursor asks for the API key. If the Lode tools don't appear, connect the MCP
+This route is untested, including signing in through the browser. If the Lode tools don't appear, connect the MCP
 server as shown in [Lode's docs](https://lodeai.vercel.app/docs) instead.
 
 ## Develop
@@ -72,5 +74,6 @@ This plugin is developed in Lode's own repository and copied here, so changes ma
   push as a release: Codex also reinstalls the plugin when it refreshes this repository, even if the version is
   the same.
 - **Checks:** `claude plugin validate .` checks the Claude Code files, and `claude --plugin-dir .` loads them.
+- **No key:** leave any `Authorization` header out of the connections. With one set, agents don't offer to sign in.
 - **No duplicate skill:** every connection sends `X-Lode-Skills: off`, which tells Lode's MCP server not to
   serve its skills, since the plugin already has them.

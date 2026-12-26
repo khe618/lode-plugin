@@ -4,4 +4,4 @@ When a request is research work (an experiment, backtest, training run, ablation
 
 Other requests, such as ordinary coding or questions, don't need Lode.
 
-If research work comes up and the Lode tools are missing, the API key is probably not set or was refused. In Claude Code, `/plugin configure lode@lode` sets it. Codex reads it from the `LODE_API_KEY` environment variable when it starts.
+If research work comes up and the Lode tools are missing, Lode is probably not signed in. In Claude Code, the person can sign in with `/mcp`; in Codex, with `codex mcp login lode` in a terminal.

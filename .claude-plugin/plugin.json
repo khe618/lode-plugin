@@ -5,14 +5,5 @@
   "author": { "name": "Lode", "url": "https://lodeai.vercel.app" },
   "homepage": "https://lodeai.vercel.app/docs",
   "license": "MIT",
-  "keywords": ["research", "experiments", "findings", "mcp"],
-  "userConfig": {
-    "api_key": {
-      "type": "string",
-      "title": "Lode API key",
-      "description": "Create one at https://lodeai.vercel.app under Settings > API keys. It starts with lode_.",
-      "sensitive": true,
-      "required": true
-    }
-  }
+  "keywords": ["research", "experiments", "findings", "mcp"]
 }

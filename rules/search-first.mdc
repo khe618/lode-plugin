@@ -9,4 +9,4 @@ When a request is research work (an experiment, backtest, training run, ablation
 
 Other requests, such as ordinary coding or questions, don't need Lode.
 
-If research work comes up and the Lode tools are missing, the API key is probably not set or was refused. The plugin's settings in Cursor hold it.
+If research work comes up and the Lode tools are missing, Lode is probably not signed in. The person can sign in from Cursor's MCP settings.

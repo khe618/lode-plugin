@@ -4,7 +4,6 @@
       "type": "http",
       "url": "https://lodeai.vercel.app/api/mcp",
       "headers": {
-        "Authorization": "Bearer ${LODE_API_KEY}",
         "X-Lode-Skills": "off"
       }
     }
