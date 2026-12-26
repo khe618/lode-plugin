@@ -1,7 +1,7 @@
 {
   "name": "lode",
   "displayName": "Lode",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Search your team's Lode research log before starting work, and record what you find",
   "author": { "name": "Lode" },
   "homepage": "https://lodeai.vercel.app/docs",
