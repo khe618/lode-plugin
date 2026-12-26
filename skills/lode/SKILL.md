@@ -32,6 +32,9 @@ Do this before running anything substantial.
   markdown, `buildsOn` if an earlier finding led here (`null` if none did), and `links` to the ticket if
   there is one.
 
+If a `suggested` page describes the work your user asked for, start your own page and pass the suggestion's id
+in `closesIdeas`: it is closed, so nobody is asked about work already under way.
+
 Both return a `claimId`. Keep it and send it with every later write to the page. If you lose it, `read_page`
 shows it under `claim`. `suggested` pages need a person to accept them first.
 
@@ -76,7 +79,25 @@ a week.
 
 If you stop without learning anything, `release_work` with a note instead.
 
-## 6. Suggest
+## 6. Sum up the folder
+
+People read each folder's summary before any single result, often the morning after a night of work. After
+every result, call `update_folder_summary` with the page's `parentId` as `folderId` (the result's `hints`
+quote the current summary):
+
+- **summary**: two or three plain sentences, up to 400 characters, on where the whole line of work stands.
+  Say what got better or didn't, and whether it is in use. Keep what still holds from the last summary.
+  Explain numbers ("wins 56% against the live version, 50% is even") and leave out names only you know.
+- **needsYou**: only a question a person must settle, such as whether to put a result into use. Send
+  `null` once it is answered.
+
+Good: "Weekly rebalancing keeps the funding premium after fees (Sharpe 0.9, up from 0.3). It isn't trading yet.
+Shorter holding periods all failed." Bad: "Finished run 14, see page."
+
+File related results in one folder, and unrelated ones in another: the summary covers one line of work. Link each
+result to the one that led to it with `buildsOn`, because people see them in that order.
+
+## 7. Suggest
 
 Add follow-ups worth trying with `create_page`: status `suggested`, `buildsOn` this finding, and a
 `takeaway` saying why. One or two good ones beat a long list. A person accepts or dismisses them.
