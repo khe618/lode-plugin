@@ -26,6 +26,13 @@ claude mcp login plugin:lode:lode
 
 The last command opens the browser. Inside Claude Code, `/mcp` does the same.
 
+Claude Code updates the plugin by itself only after you turn that on, once: run `/plugin` inside Claude Code, open
+**Marketplaces**, select **lode**, then choose **Turn on auto-update**. New versions download during a session and
+load the next time you start Claude Code.
+
+To set it from a script instead, add `"autoUpdate": true` next to `source` under `extraKnownMarketplaces.lode` in
+`~/.claude/settings.json`. To update right away, run `claude plugin update lode@lode`.
+
 The plugin lets Claude use Lode's tools without asking each time, so unattended research doesn't stall. Claude
 still asks before creating a Lode project. The approval goes by tool name, so don't give another MCP server
 the name `plugin:lode:lode`. To be asked every time, add `"ask": ["mcp__plugin_lode_lode__*"]` to `permissions`
@@ -47,7 +54,7 @@ codex plugin add lode@lode
 codex mcp login lode
 ```
 
-The last command opens the browser.
+The last command opens the browser. Codex updates the plugin by itself when it starts.
 
 Codex doesn't run a plugin's hook until you review and trust it. Without that, everything but the reminder works.
 
