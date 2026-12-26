@@ -62,7 +62,7 @@ What goes in each page:
 - **links:** the source's address, in the form below, then any tickets it gives an address for; at most 10 in all. Leave a
   bare ticket key such as `ENG-45` in the text: don't guess its address.
 - **provenance:** `tags` with `imported` and the app's name, and code, data and parameters if the source gives them.
-- **buildsOn:** another finding only if the source says one led to the other. Create the earlier one first. Otherwise send null.
+- **buildsOn:** another finding only if the source says one led to the other. Create the earlier one first. Otherwise send null. If it says why, put that in buildsOnReason, in one short sentence.
 - **folderPath:** a folder that already fits, or `Imported/` and the name of the source.
 - **Images** that carry evidence: once the page exists, `upload_attachment`, then add the markdown it returns with
   `update_page`. If you can't, link to the source page, never to the image file: such addresses often expire or

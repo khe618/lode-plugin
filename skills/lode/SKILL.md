@@ -30,7 +30,9 @@ Do this before running anything substantial.
 - Planned, stalled or unclaimed page: `claim_work` with its `pageId`, or without one for the next planned page.
 - New work: `create_page` with status `in_progress`, a title saying what you are trying, the plan as
   markdown, `buildsOn` if an earlier finding led here (`null` if none did), and `links` to the ticket if
-  there is one.
+  there is one. With `buildsOn`, send `buildsOnReason`: one short sentence, up to 120 characters, on what in
+  that result led to this. People read it on the map. Good: "The gain vanished after fees, so trade less
+  often". Bad: "Follow-up to run 14".
 
 If a `suggested` page describes the work your user asked for, start your own page and pass the suggestion's id
 in `closesIdeas`: it is closed, so nobody is asked about work already under way.
@@ -99,8 +101,8 @@ result to the one that led to it with `buildsOn`, because people see them in tha
 
 ## 7. Suggest
 
-Add follow-ups worth trying with `create_page`: status `suggested`, `buildsOn` this finding, and a
-`takeaway` saying why. One or two good ones beat a long list. A person accepts or dismisses them.
+Add follow-ups worth trying with `create_page`: status `suggested`, `buildsOn` this finding with a `buildsOnReason`,
+and a `takeaway` saying why. One or two good ones beat a long list. A person accepts or dismisses them.
 
 To bring in earlier research from another app, or to send a finding to one, use the `lode-apps` skill if it is
 installed, otherwise `connected_apps_guide`. Write to other apps only when your person wants it.
