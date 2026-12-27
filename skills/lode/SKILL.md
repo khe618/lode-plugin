@@ -33,6 +33,8 @@ Do this before running anything substantial.
   there is one. With `buildsOn`, send `buildsOnReason`: one short sentence, up to 120 characters, on what in
   that result led to this. People read it on the map. Good: "The gain vanished after fees, so trade less
   often". Bad: "Follow-up to run 14".
+- Give every page a `shortName`: what is tried in two to four plain words, up to 40 characters. It is the only
+  text beside its mark on the map. Good: "Trade weekly", "Larger network". Bad: "Run 14", "Sharpe 1.4 OOS".
 
 If a `suggested` page describes the work your user asked for, start your own page and pass the suggestion's id
 in `closesIdeas`: it is closed, so nobody is asked about work already under way.
@@ -90,6 +92,8 @@ quote the current summary):
 - **summary**: two or three plain sentences, up to 400 characters, on where the whole line of work stands.
   Say what got better or didn't, and whether it is in use. Keep what still holds from the last summary.
   Explain numbers ("wins 56% against the live version, 50% is even") and leave out names only you know.
+- **headline**: the same in one sentence, up to 140 characters: all that people see in the list of folders.
+  Send it every time.
 - **needsYou**: only a question a person must settle, such as whether to put a result into use. Send
   `null` once it is answered.
 
@@ -101,8 +105,8 @@ result to the one that led to it with `buildsOn`, because people see them in tha
 
 ## 7. Suggest
 
-Add follow-ups worth trying with `create_page`: status `suggested`, `buildsOn` this finding with a `buildsOnReason`,
-and a `takeaway` saying why. One or two good ones beat a long list. A person accepts or dismisses them.
+Add follow-ups worth trying with `create_page`: status `suggested`, a `shortName`, `buildsOn` this finding with a
+`buildsOnReason`, and a `takeaway` saying why. One or two good ones beat a long list. A person accepts or dismisses them.
 
 To bring in earlier research from another app, or to send a finding to one, use the `lode-apps` skill if it is
 installed, otherwise `connected_apps_guide`. Write to other apps only when your person wants it.
